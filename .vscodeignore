@@ -1,0 +1,10 @@
+.gitignore
+.flag
+*.vsix
+**/*.ts
+tsconfig.json
+dist/hook
+.github
+.husky
+eslint.config.mjs
+.vscode-test-web

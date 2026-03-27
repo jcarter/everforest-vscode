@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2015",
+    "outDir": "dist",
+    "lib": ["ES2015"],
+    "sourceMap": true,
+    "rootDir": "src",
+    "strict": false
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}

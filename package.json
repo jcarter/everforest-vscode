@@ -1,0 +1,228 @@
+{
+  "name": "everforest",
+  "displayName": "Everforest",
+  "description": "Comfortable & Pleasant Color Scheme for Visual Studio Code",
+  "version": "1.0.0",
+  "publisher": "jcarter",
+  "author": "jcarter (https://github.com/jcarter)",
+  "homepage": "https://github.com/jcarter/everforest-vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jcarter/everforest-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jcarter/everforest-vscode/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "green",
+    "theme"
+  ],
+  "galleryBanner": {
+    "color": "#2f383e",
+    "theme": "dark"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "main": "dist/index-client.js",
+  "browser": "dist/index-web.js",
+  "contributes": {
+    "themes": [
+      {
+        "label": "Everforest Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/everforest-dark.json"
+      },
+      {
+        "label": "Everforest Light",
+        "uiTheme": "vs",
+        "path": "./themes/everforest-light.json"
+      }
+    ],
+    "configuration": {
+      "title": "Everforest",
+      "properties": {
+        "everforest.darkContrast": {
+          "type": "string",
+          "default": "medium",
+          "description": "Background contrast for the dark variant.",
+          "enum": [
+            "soft",
+            "medium",
+            "hard"
+          ]
+        },
+        "everforest.lightContrast": {
+          "type": "string",
+          "default": "medium",
+          "description": "Background contrast for the light variant.",
+          "enum": [
+            "soft",
+            "medium",
+            "hard"
+          ]
+        },
+        "everforest.darkWorkbench": {
+          "type": "string",
+          "default": "material",
+          "description": "Workbench style for the dark variant.",
+          "enum": [
+            "material",
+            "flat",
+            "high-contrast"
+          ]
+        },
+        "everforest.lightWorkbench": {
+          "type": "string",
+          "default": "material",
+          "description": "Workbench style for the light variant.",
+          "enum": [
+            "material",
+            "flat",
+            "high-contrast"
+          ]
+        },
+        "everforest.darkCursor": {
+          "type": "string",
+          "default": "white",
+          "description": "The cursor color in the dark variant.",
+          "enum": [
+            "white",
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "aqua",
+            "blue",
+            "purple"
+          ]
+        },
+        "everforest.lightCursor": {
+          "type": "string",
+          "default": "black",
+          "description": "The cursor color in the light variant.",
+          "enum": [
+            "black",
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "aqua",
+            "blue",
+            "purple"
+          ]
+        },
+        "everforest.darkSelection": {
+          "type": "string",
+          "default": "grey",
+          "description": "The background color of selected text in the dark variant.",
+          "enum": [
+            "grey",
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "aqua",
+            "blue",
+            "purple"
+          ]
+        },
+        "everforest.lightSelection": {
+          "type": "string",
+          "default": "grey",
+          "description": "The background color of selected text in the light variant.",
+          "enum": [
+            "grey",
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "aqua",
+            "blue",
+            "purple"
+          ]
+        },
+        "everforest.italicKeywords": {
+          "type": "boolean",
+          "default": false,
+          "description": "Italicize keywords or not."
+        },
+        "everforest.italicComments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Italicize comments or not."
+        },
+        "everforest.diagnosticTextBackgroundOpacity": {
+          "type": "string",
+          "default": "0%",
+          "markdownDescription": "The opacity of the background color of [diagnostic text](https://code.visualstudio.com/updates/v1_52#_error-background-colors).",
+          "enum": [
+            "0%",
+            "12.5%",
+            "25%",
+            "37.5%",
+            "50%"
+          ]
+        },
+        "everforest.highContrast": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to add an additional border around items across the UI to increase the contrast."
+        },
+        "everforest.syncWithIconPack": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Controls whether to sync the [Catppuccin Icon Pack](https://github.com/catppuccin/vscode-icons) flavor with the active Everforest variant (Dark → Mocha, Light → Latte)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "clean": "rimraf dist *.vsix",
+    "compile:ts": "tsc",
+    "compile:themes": "node dist/hook/generateThemes.js",
+    "compile": "npm run clean && npm run compile:ts && npm run compile:themes",
+    "package": "vsce package && git checkout -- themes",
+    "lint": "eslint src/",
+    "browser": "vscode-test-web --browserType=chromium --extensionDevelopmentPath=. .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.ts": "eslint --fix",
+    "*.{js,json,md}": "prettier --write"
+  },
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.5.0",
+    "@types/vscode": "^1.110.0",
+    "typescript-eslint": "^8.57.2",
+    "@vscode/test-web": "^0.0.80",
+    "@vscode/vsce": "^3.7.0",
+    "eslint": "^10.1.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.8.1",
+    "rimraf": "^6.1.3",
+    "typescript": "^5.9.3"
+  }
+}
