@@ -215,7 +215,7 @@
     "@types/vscode": "^1.110.0",
     "typescript-eslint": "^8.57.2",
     "@vscode/test-web": "^0.0.80",
-    "@vscode/vsce": "^3.7.0",
+    "@vscode/vsce": "^3.9.1",
     "eslint": "^10.1.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
